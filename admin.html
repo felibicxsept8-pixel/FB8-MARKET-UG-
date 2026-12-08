@@ -1,0 +1,1231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FB8 MARKET UG — Admin Dashboard</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f9;
+      color: #1e293b;
+      line-height: 1.5;
+    }
+
+    /* Login Screen */
+    #login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 2rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .login-card h1 {
+      font-size: 1.4rem;
+      color: #0f172a;
+      margin-bottom: 0.35rem;
+    }
+
+    .login-card p {
+      font-size: 0.9rem;
+      color: #64748b;
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: bold;
+      margin-bottom: 0.35rem;
+      color: #334155;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      background: #ffffff;
+    }
+
+    .primary-btn {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      background: #0f172a;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .primary-btn:hover {
+      background: #1e293b;
+    }
+
+    #login-error {
+      color: #dc2626;
+      font-size: 0.85rem;
+      margin-top: 0.75rem;
+      min-height: 1.2rem;
+    }
+
+    /* Dashboard Layout */
+    #dashboard-content {
+      display: none;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header.topbar {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 1rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    header.topbar h1 {
+      font-size: 1.2rem;
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .top-btn {
+      padding: 0.45rem 0.85rem;
+      border-radius: 6px;
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #ffffff;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .top-btn:hover {
+      background: #334155;
+    }
+
+    .top-btn.danger {
+      background: #991b1b;
+      border-color: #b91c1c;
+    }
+
+    .top-btn.danger:hover {
+      background: #b91c1c;
+    }
+
+    main.container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 1.5rem auto;
+      padding: 0 1rem 2.5rem;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .stat-card {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 1.1rem 1.25rem;
+      border: 1px solid #e2e8f0;
+    }
+
+    .stat-card .label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: #64748b;
+      font-weight: bold;
+    }
+
+    .stat-card .value {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #0f172a;
+      margin-top: 0.25rem;
+    }
+
+    /* Section Panels */
+    .panel {
+      background: #ffffff;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      padding: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .panel-header h2 {
+      font-size: 1.1rem;
+      color: #0f172a;
+    }
+
+    .badge-count {
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      margin-left: 0.4rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .toolbar input,
+    .toolbar select {
+      padding: 0.45rem 0.65rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      background: #ffffff;
+    }
+
+    .toolbar input {
+      min-width: 200px;
+      flex: 1;
+    }
+
+    .small-btn {
+      padding: 0.45rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 0.85rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .small-btn:hover {
+      background: #e2e8f0;
+    }
+
+    /* Add Product Form */
+    .add-product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid #e2e8f0;
+      align-items: end;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.65rem 0.6rem;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: middle;
+    }
+
+    th {
+      background: #f8fafc;
+      color: #334155;
+      font-weight: bold;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: bold;
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .action-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      align-items: center;
+    }
+
+    .status-select {
+      padding: 0.3rem 0.45rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      font-size: 0.82rem;
+      background: #ffffff;
+    }
+
+    .order-link-btn {
+      background: none;
+      border: none;
+      color: #0284c7;
+      font-weight: bold;
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .edit-btn {
+      padding: 0.3rem 0.6rem;
+      background: #0284c7;
+      color: #ffffff;
+      border: none;
+      border-radius: 5px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .delete-btn {
+      padding: 0.3rem 0.6rem;
+      background: #dc2626;
+      color: #ffffff;
+      border: none;
+      border-radius: 5px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .modal-header h3 {
+      font-size: 1.05rem;
+    }
+
+    .close-modal-btn {
+      background: none;
+      border: none;
+      font-size: 1.3rem;
+      cursor: pointer;
+      color: #64748b;
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.45rem;
+      font-size: 0.9rem;
+    }
+
+    .receipt-items {
+      margin: 0.75rem 0;
+      padding: 0.6rem 0;
+      border-top: 1px dashed #cbd5e1;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+
+    .receipt-item-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.35rem;
+      font-size: 0.88rem;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      margin-top: 1.1rem;
+    }
+
+    @media print {
+      header.topbar,
+      main.container,
+      #login-screen,
+      #edit-product-backdrop,
+      .modal-footer,
+      .close-modal-btn {
+        display: none !important;
+      }
+
+      #receipt-modal-backdrop {
+        display: block !important;
+        position: static;
+        background: none;
+        padding: 0;
+      }
+
+      .modal-card {
+        box-shadow: none;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Admin Passcode Login -->
+  <section id="login-screen">
+    <form class="login-card" id="login-form">
+      <h1>FB8 MARKET UG</h1>
+      <p>Enter your admin passcode to manage orders, vendors, and inventory.</p>
+      <div class="form-group">
+        <label for="admin-passcode-input">Admin Passcode</label>
+        <input type="password" id="admin-passcode-input" placeholder="Enter passcode" required />
+      </div>
+      <button type="submit" class="primary-btn">Unlock Dashboard</button>
+      <div id="login-error"></div>
+    </form>
+  </section>
+
+  <!-- Main Admin Dashboard -->
+  <div id="dashboard-content">
+    <header class="topbar">
+      <h1>FB8 MARKET UG — Admin Control Center</h1>
+      <div class="topbar-actions">
+        <a href="/" class="top-btn">View Storefront</a>
+        <button type="button" class="top-btn" id="refresh-btn">Refresh Data</button>
+        <button type="button" class="top-btn danger" id="lock-btn">Lock</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- KPI Summary -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="label">Active Revenue</div>
+          <div class="value" id="stat-revenue">UGX 0</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Products</div>
+          <div class="value" id="stat-products">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Customer Orders</div>
+          <div class="value" id="stat-orders">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Vendor Applications</div>
+          <div class="value" id="stat-vendors">0</div>
+        </div>
+      </section>
+
+      <!-- Orders Section -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Customer Orders <span class="badge-count" id="order-count">0</span></h2>
+          <button type="button" class="small-btn" id="export-orders-btn">Export CSV</button>
+        </div>
+        <div class="toolbar">
+          <input type="text" id="order-search" placeholder="Search by order ID, phone, item, or payment..." />
+          <select id="order-status-filter">
+            <option value="All">All Statuses</option>
+            <option value="Pending Dispatch">Pending Dispatch</option>
+            <option value="Out for Delivery">Out for Delivery</option>
+            <option value="Delivered">Delivered</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer Phone</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Payment</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="orders-table-body">
+              <tr><td colspan="7">Loading orders...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Vendors Section -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Vendor Applications <span class="badge-count" id="vendor-count">0</span></h2>
+        </div>
+        <div class="toolbar">
+          <input type="text" id="vendor-search" placeholder="Search by business name, phone, category, or location..." />
+          <select id="vendor-status-filter">
+            <option value="All">All Statuses</option>
+            <option value="Under Review">Under Review</option>
+            <option value="Approved">Approved</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Vendor ID</th>
+                <th>Business Name</th>
+                <th>Phone</th>
+                <th>Category</th>
+                <th>Location</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="vendors-table-body">
+              <tr><td colspan="7">Loading vendors...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Products Inventory Section -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Product Catalog <span class="badge-count" id="product-count">0</span></h2>
+        </div>
+
+        <form class="add-product-grid" id="add-product-form">
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="prod-name">Product Name</label>
+            <input type="text" id="prod-name" placeholder="e.g., Tecno Spark 20" required />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="prod-category">Category</label>
+            <select id="prod-category">
+              <option value="Electronics">Electronics</option>
+              <option value="Fashion">Fashion</option>
+              <option value="Groceries">Groceries</option>
+              <option value="Home & Living">Home & Living</option>
+              <option value="Beauty">Beauty</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="prod-price">Price (UGX)</label>
+            <input type="number" id="prod-price" min="500" step="500" placeholder="e.g., 450000" required />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="prod-seller">Seller Name</label>
+            <input type="text" id="prod-seller" placeholder="e.g., Kampala Gadgets" required />
+          </div>
+          <button type="submit" class="primary-btn">Add Product</button>
+        </form>
+
+        <div class="toolbar">
+          <input type="text" id="product-search" placeholder="Search products by name, category, seller, or price..." />
+          <select id="product-category-filter">
+            <option value="All">All Categories</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Fashion">Fashion</option>
+            <option value="Groceries">Groceries</option>
+            <option value="Home & Living">Home & Living</option>
+            <option value="Beauty">Beauty</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Product Name</th>
+                <th>Category</th>
+                <th>Seller</th>
+                <th>Price</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="products-table-body">
+              <tr><td colspan="5">Loading products...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Order Dispatch Receipt Modal -->
+  <div class="modal-backdrop" id="receipt-modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Dispatch Receipt</h3>
+        <button type="button" class="close-modal-btn" id="close-receipt-btn">&times;</button>
+      </div>
+      <div class="receipt-row"><span>Order ID:</span><strong id="receipt-order-id"></strong></div>
+      <div class="receipt-row"><span>Date:</span><span id="receipt-date"></span></div>
+      <div class="receipt-row"><span>Customer Phone:</span><strong id="receipt-phone"></strong></div>
+      <div class="receipt-row"><span>Payment Method:</span><span id="receipt-payment"></span></div>
+      <div class="receipt-row"><span>Status:</span><span class="status-badge" id="receipt-status-badge"></span></div>
+      <div class="receipt-items" id="receipt-items"></div>
+      <div class="receipt-row"><strong>Total Amount:</strong><strong id="receipt-total"></strong></div>
+      <div class="modal-footer">
+        <button type="button" class="small-btn" id="print-receipt-btn">Print Receipt</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Product Modal -->
+  <div class="modal-backdrop" id="edit-product-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Edit Product</h3>
+        <button type="button" class="close-modal-btn" id="close-edit-btn">&times;</button>
+      </div>
+      <form id="edit-product-form">
+        <input type="hidden" id="edit-prod-id" />
+        <div class="form-group">
+          <label for="edit-prod-name">Product Name</label>
+          <input type="text" id="edit-prod-name" required />
+        </div>
+        <div class="form-group">
+          <label for="edit-prod-category">Category</label>
+          <select id="edit-prod-category">
+            <option value="Electronics">Electronics</option>
+            <option value="Fashion">Fashion</option>
+            <option value="Groceries">Groceries</option>
+            <option value="Home & Living">Home & Living</option>
+            <option value="Beauty">Beauty</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="edit-prod-price">Price (UGX)</label>
+          <input type="number" id="edit-prod-price" min="500" step="500" required />
+        </div>
+        <div class="form-group">
+          <label for="edit-prod-seller">Seller Name</label>
+          <input type="text" id="edit-prod-seller" required />
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="primary-btn">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const formatUGX = (num) => "UGX " + Number(num).toLocaleString("en-UG");
+    const parseUGX = (val) => {
+      if (typeof val === "number") return val;
+      const digitsOnly = String(val || "").replace(/[^\d]/g, "");
+      return digitsOnly ? Number(digitsOnly) : 0;
+    };
+    const orderStatuses = ["Pending Dispatch", "Out for Delivery", "Delivered", "Cancelled"];
+    const vendorStatuses = ["Under Review", "Approved", "Rejected"];
+    const PASSCODE_STORAGE_KEY = "fb8_ug_admin_passcode";
+
+    const API_ENDPOINTS = {
+      adminLogin: "/.netlify/functions/admin/login",
+      adminData: "/.netlify/functions/admin",
+      products: "/.netlify/functions/products",
+      orders: "/.netlify/functions/orders",
+      vendors: "/.netlify/functions/vendors"
+    };
+
+    let dashboardData = { products: [], orders: [], vendors: [] };
+
+    function getPasscode() {
+      return sessionStorage.getItem(PASSCODE_STORAGE_KEY) || "";
+    }
+
+    function setPasscode(code) {
+      if (code) {
+        sessionStorage.setItem(PASSCODE_STORAGE_KEY, code);
+      } else {
+        sessionStorage.removeItem(PASSCODE_STORAGE_KEY);
+      }
+    }
+
+    function showLoginScreen(errorMsg = "") {
+      document.getElementById("dashboard-content").style.display = "none";
+      document.getElementById("login-screen").style.display = "flex";
+      document.getElementById("login-error").textContent = errorMsg;
+    }
+
+    function showDashboardScreen() {
+      document.getElementById("login-screen").style.display = "none";
+      document.getElementById("dashboard-content").style.display = "flex";
+      document.getElementById("login-error").textContent = "";
+    }
+
+    async function adminFetch(url, options = {}) {
+      const headers = {
+        ...(options.headers || {}),
+        "x-admin-passcode": getPasscode()
+      };
+      const res = await fetch(url, { ...options, headers });
+      if (res.status === 401) {
+        setPasscode("");
+        showLoginScreen("Session locked or passcode incorrect. Please sign in again.");
+      }
+      return res;
+    }
+
+    function getFilteredOrders() {
+      const query = (document.getElementById("order-search").value || "").toLowerCase().trim();
+      const statusFilter = document.getElementById("order-status-filter").value || "All";
+
+      return dashboardData.orders.filter((o) => {
+        const matchesStatus = statusFilter === "All" || o.status === statusFilter;
+        if (!matchesStatus) return false;
+        if (!query) return true;
+
+        const itemsText = (o.items || []).map((i) => `${i.name} x${i.qty}`).join(", ").toLowerCase();
+        return (
+          String(o.orderId || "").toLowerCase().includes(query) ||
+          String(o.customerPhone || "").toLowerCase().includes(query) ||
+          itemsText.includes(query) ||
+          String(o.paymentMethod || "").toLowerCase().includes(query) ||
+          String(o.status || "").toLowerCase().includes(query)
+        );
+      });
+    }
+
+    function getFilteredVendors() {
+      const query = (document.getElementById("vendor-search").value || "").toLowerCase().trim();
+      const statusFilter = document.getElementById("vendor-status-filter").value || "All";
+
+      return dashboardData.vendors.filter((v) => {
+        const matchesStatus = statusFilter === "All" || v.status === statusFilter;
+        if (!matchesStatus) return false;
+        if (!query) return true;
+
+        return (
+          String(v.vendorId || "").toLowerCase().includes(query) ||
+          String(v.businessName || "").toLowerCase().includes(query) ||
+          String(v.phone || "").toLowerCase().includes(query) ||
+          String(v.category || "").toLowerCase().includes(query) ||
+          String(v.location || "").toLowerCase().includes(query) ||
+          String(v.status || "").toLowerCase().includes(query)
+        );
+      });
+    }
+
+    function getFilteredProducts() {
+      const query = (document.getElementById("product-search").value || "").toLowerCase().trim();
+      const categoryFilter = document.getElementById("product-category-filter").value || "All";
+
+      return dashboardData.products.filter((p) => {
+        const matchesCategory = categoryFilter === "All" || p.category === categoryFilter;
+        if (!matchesCategory) return false;
+        if (!query) return true;
+
+        const formattedPrice = formatUGX(p.price).toLowerCase();
+        return (
+          String(p.name || "").toLowerCase().includes(query) ||
+          String(p.category || "").toLowerCase().includes(query) ||
+          String(p.seller || "").toLowerCase().includes(query) ||
+          String(p.price || "").toLowerCase().includes(query) ||
+          formattedPrice.includes(query)
+        );
+      });
+    }
+
+    function escapeCSV(value) {
+      const str = String(value ?? "");
+      return `"${str.replace(/"/g, '""')}"`;
+    }
+
+    function exportOrdersCSV() {
+      const ordersToExport = getFilteredOrders();
+      if (ordersToExport.length === 0) {
+        alert("No orders available to export.");
+        return;
+      }
+
+      const headers = [
+        "Order ID",
+        "Customer Phone",
+        "Items Ordered",
+        "Total Amount",
+        "Payment Method",
+        "Status",
+        "Created At"
+      ];
+
+      const rows = ordersToExport.map((o) => {
+        const itemsSummary = (o.items || []).map((i) => `${i.name} (x${i.qty})`).join("; ");
+        return [
+          escapeCSV(o.orderId),
+          escapeCSV(o.customerPhone),
+          escapeCSV(itemsSummary),
+          escapeCSV(o.totalAmount),
+          escapeCSV(o.paymentMethod),
+          escapeCSV(o.status),
+          escapeCSV(o.createdAt || "")
+        ].join(",");
+      });
+
+      const csvContent = [headers.map(escapeCSV).join(","), ...rows].join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.setAttribute("download", "fb8-market-ug-orders.csv");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    function openReceiptModal(orderId) {
+      const order = dashboardData.orders.find((o) => o.orderId === orderId);
+      if (!order) return;
+
+      document.getElementById("receipt-order-id").textContent = order.orderId;
+      document.getElementById("receipt-phone").textContent = order.customerPhone;
+      document.getElementById("receipt-payment").textContent = order.paymentMethod || "Mobile Money";
+      document.getElementById("receipt-status-badge").textContent = order.status;
+      document.getElementById("receipt-total").textContent = order.totalAmount;
+
+      const formattedDate = order.createdAt
+        ? new Date(order.createdAt).toLocaleString("en-UG")
+        : new Date().toLocaleString("en-UG");
+      document.getElementById("receipt-date").textContent = formattedDate;
+
+      const itemsContainer = document.getElementById("receipt-items");
+      const items = Array.isArray(order.items) ? order.items : [];
+      itemsContainer.innerHTML = items.length
+        ? items.map((item) => {
+            const unitPrice = Number(item.price || 0);
+            const qty = Number(item.qty || 1);
+            const lineTotal = unitPrice * qty;
+            return `
+              <div class="receipt-item-row">
+                <span><strong>${item.name}</strong> × ${qty}</span>
+                <span>${unitPrice > 0 ? formatUGX(lineTotal) : ""}</span>
+              </div>
+            `;
+          }).join("")
+        : `<p>No item details recorded.</p>`;
+
+      document.getElementById("receipt-modal-backdrop").classList.add("open");
+    }
+
+    function closeReceiptModal() {
+      document.getElementById("receipt-modal-backdrop").classList.remove("open");
+    }
+
+    function openEditProductModal(productId) {
+      const product = dashboardData.products.find((p) => Number(p.id) === Number(productId));
+      if (!product) return;
+
+      document.getElementById("edit-prod-id").value = product.id;
+      document.getElementById("edit-prod-name").value = product.name;
+      document.getElementById("edit-prod-category").value = product.category;
+      document.getElementById("edit-prod-price").value = product.price;
+      document.getElementById("edit-prod-seller").value = product.seller;
+
+      document.getElementById("edit-product-backdrop").classList.add("open");
+    }
+
+    function closeEditProductModal() {
+      document.getElementById("edit-product-backdrop").classList.remove("open");
+    }
+
+    function renderOrders() {
+      const query = (document.getElementById("order-search").value || "").toLowerCase().trim();
+      const statusFilter = document.getElementById("order-status-filter").value || "All";
+      const isFiltered = Boolean(query) || statusFilter !== "All";
+      const filteredOrders = getFilteredOrders();
+
+      document.getElementById("order-count").textContent =
+        isFiltered ? `${filteredOrders.length}/${dashboardData.orders.length}` : dashboardData.orders.length;
+
+      const ordersBody = document.getElementById("orders-table-body");
+      ordersBody.innerHTML = filteredOrders.length
+        ? filteredOrders.map((o) => `
+            <tr>
+              <td>
+                <button type="button" class="order-link-btn" onclick="openReceiptModal('${o.orderId}')" title="View &amp; print dispatch receipt">
+                  ${o.orderId}
+                </button>
+              </td>
+              <td>${o.customerPhone}</td>
+              <td>${o.items.map((i) => `${i.name} (x${i.qty})`).join(", ")}</td>
+              <td><strong>${o.totalAmount}</strong></td>
+              <td>${o.paymentMethod}</td>
+              <td><span class="status-badge">${o.status}</span></td>
+              <td>
+                <div class="action-btns">
+                  <select class="status-select" onchange="updateOrderStatus('${o.orderId}', this.value)">
+                    ${orderStatuses.map((st) => `
+                      <option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>
+                    `).join("")}
+                  </select>
+                  <button type="button" class="delete-btn" onclick="deleteOrder('${o.orderId}')">Remove</button>
+                </div>
+              </td>
+            </tr>
+          `).join("")
+        : `<tr><td colspan="7">${isFiltered ? "No orders match your filter." : "No customer orders yet."}</td></tr>`;
+    }
+
+    function renderVendors() {
+      const query = (document.getElementById("vendor-search").value || "").toLowerCase().trim();
+      const statusFilter = document.getElementById("vendor-status-filter").value || "All";
+      const isFiltered = Boolean(query) || statusFilter !== "All";
+      const filteredVendors = getFilteredVendors();
+
+      document.getElementById("vendor-count").textContent =
+        isFiltered ? `${filteredVendors.length}/${dashboardData.vendors.length}` : dashboardData.vendors.length;
+
+      const vendorsBody = document.getElementById("vendors-table-body");
+      vendorsBody.innerHTML = filteredVendors.length
+        ? filteredVendors.map((v) => `
+            <tr>
+              <td>${v.vendorId}</td>
+              <td><strong>${v.businessName}</strong></td>
+              <td>${v.phone}</td>
+              <td>${v.category}</td>
+              <td>${v.location}</td>
+              <td><span class="status-badge">${v.status}</span></td>
+              <td>
+                <div class="action-btns">
+                  <select class="status-select" onchange="updateVendorStatus('${v.vendorId}', this.value)">
+                    ${vendorStatuses.map((st) => `
+                      <option value="${st}" ${v.status === st ? "selected" : ""}>${st}</option>
+                    `).join("")}
+                  </select>
+                  <button type="button" class="delete-btn" onclick="deleteVendor('${v.vendorId}')">Remove</button>
+                </div>
+              </td>
+            </tr>
+          `).join("")
+        : `<tr><td colspan="7">${isFiltered ? "No vendor applications match your filter." : "No vendor applications yet."}</td></tr>`;
+    }
+
+    function renderProducts() {
+      const query = (document.getElementById("product-search").value || "").toLowerCase().trim();
+      const categoryFilter = document.getElementById("product-category-filter").value || "All";
+      const isFiltered = Boolean(query) || categoryFilter !== "All";
+      const filteredProducts = getFilteredProducts();
+
+      document.getElementById("product-count").textContent =
+        isFiltered ? `${filteredProducts.length}/${dashboardData.products.length}` : dashboardData.products.length;
+
+      const productsBody = document.getElementById("products-table-body");
+      productsBody.innerHTML = filteredProducts.length
+        ? filteredProducts.map((p) => `
+            <tr>
+              <td><strong>${p.name}</strong></td>
+              <td>${p.category}</td>
+              <td>${p.seller}</td>
+              <td>${formatUGX(p.price)}</td>
+              <td>
+                <div class="action-btns">
+                  <button type="button" class="edit-btn" onclick="openEditProductModal(${p.id})">Edit</button>
+                  <button type="button" class="delete-btn" onclick="deleteProduct(${p.id})">Remove</button>
+                </div>
+              </td>
+            </tr>
+          `).join("")
+        : `<tr><td colspan="5">${isFiltered ? "No products match your filter." : "No products in inventory."}</td></tr>`;
+    }
+
+    async function loadDashboard() {
+      if (!getPasscode()) {
+        showLoginScreen();
+        return;
+      }
+
+      try {
+        const res = await adminFetch(API_ENDPOINTS.adminData);
+        if (!res.ok) return;
+        const data = await res.json();
+        showDashboardScreen();
+
+        dashboardData = {
+          products: Array.isArray(data.products) ? data.products : [],
+          orders: Array.isArray(data.orders) ? data.orders : [],
+          vendors: Array.isArray(data.vendors) ? data.vendors : []
+        };
+
+        const totalRevenue = dashboardData.orders
+          .filter((o) => o.status !== "Cancelled")
+          .reduce((sum, o) => sum + parseUGX(o.totalAmount), 0);
+
+        document.getElementById("stat-revenue").textContent = formatUGX(totalRevenue);
+        document.getElementById("stat-products").textContent = dashboardData.products.length;
+        document.getElementById("stat-orders").textContent = dashboardData.orders.length;
+        document.getElementById("stat-vendors").textContent = dashboardData.vendors.length;
+
+        renderOrders();
+        renderVendors();
+        renderProducts();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    // Login Form Handler
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const passcodeInput = document.getElementById("admin-passcode-input");
+      const passcode = passcodeInput.value.trim();
+
+      try {
+        const res = await fetch(API_ENDPOINTS.adminLogin, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ passcode })
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          document.getElementById("login-error").textContent = data.error || "Invalid passcode.";
+          return;
+        }
+
+        setPasscode(passcode);
+        passcodeInput.value = "";
+        loadDashboard();
+      } catch (err) {
+        console.error(err);
+        document.getElementById("login-error").textContent = "Network error while signing in.";
+      }
+    });
+
+    // Lock Button Handler
+    document.getElementById("lock-btn").addEventListener("click", () => {
+      setPasscode("");
+      closeReceiptModal();
+      closeEditProductModal();
+      showLoginScreen("Dashboard locked.");
+    });
+
+    // Update Order Status Handler
+    async function updateOrderStatus(orderId, status) {
+      try {
+        const res = await adminFetch(`${API_ENDPOINTS.orders}?orderId=${encodeURIComponent(orderId)}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ orderId, status })
+        });
+        if (res.ok) {
+          loadDashboard();
+        } else if (res.status !== 401) {
+          alert("Could not update order status.");
+        }
+      } catch (err) {
+        console.error(err);
+        alert("Network error updating order status.");
+      }
+    }
+
+    // Delete Order Handler
+    async function deleteOrder(orderId) {
+      if (!confirm(`Remove customer order ${orderId}?`)) return;
+      try {
+        const res = await adminFetch(`${API_ENDPOINTS.orders}?orderId=${encodeURIComponent(orderId)}`, {
+          method: "DELETE"
+        });
+        if (res.ok) {
+          closeReceiptModal();
+          loadDashboard();
+        } else if (res.status !== 401) {
+          alert("Could not remove customer order.");
+        }
+      } catch (err) {
+        console.error(err);
+        alert("Network error removing customer order.");
+      }
+    }
+
+    // Update Vendor Status Handler
+    async function updateVendorStatus(vendorId, status) {
+      try {
+        const res = await adminFetch(`${API_ENDPOINTS.vendors}?vendorId=${encodeURIComponent(vendorId)}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ vendorId, status })
+        });
+        if (res.ok) {
+          loadDashboard();
+        } else if (res.status !== 401) {
+          alert("Could not update vendor status.");
+        }
+      } catch (err) {
+        console.error(err);
+        alert("Network error updating vendor status.");
+      }
+    }
+
+    // Delete Vendor Handler
+    async function deleteVendor(vendorId) {
+      if (!confirm("Remove this vendor application?")) return;
+      try {
+        const res = await adminFetch(`${API_ENDPOINTS.vendors}?vendorId=${encodeURIComponent(vendorId)}`, {
+          method: "DELETE"
+        });
+        if (res.ok) {
+          loadDashboard();
+        } else if (res.status !== 401) {
+          alert("Could not remove vendor application.");
+        }
+      } catch (err) {
+        console.error(err);
+        alert("Network error removing vendor application.");
+      }
+    }
+
+    // Add Product Handler
+    document.getElementById("add-product-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const payload = {
+        name: document.getElementById("prod-name").value.trim(),
+        category: document.getElementById("prod-category").value,
+        price: Number(document.getElementById("prod-price").value),
+        seller: document.getElementById("prod-seller").value.trim()
+      };
+
+      const res = await adminFetch(API_ENDPOINTS.products, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+
+      if (res.ok) {
+        e.target.reset();
+        loadDashboard();
+        alert("Product published to FB8 MARKET UG!");
+      }
+    });
+
+    // Edit Product Submit Handler
+    document.getElementById("edit-product-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = Number(document.getElementById("edit-prod-id").value);
+      const payload = {
+        id,
+        name: document.getElementById("edit-prod-name").value.trim(),
+        category: document.getElementById("edit-prod-category").value,
+        price: Number(document.getElementById("edit-prod-price").value),
+        seller: document.getElementById("edit-prod-seller").value.trim()
+      };
+
+      try {
+        const res = await adminFetch(`${API_ENDPOINTS.products}?id=${encodeURIComponent(id)}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        if (res.ok) {
+          closeEditProductModal();
+          loadDashboard();
+        } else if (res.status !== 401) {
+          alert("Could not save product changes.");
+        }
+      } catch (err) {
+        console.error(err);
+        alert("Network error updating product.");
+      }
+    });
+
+    // Delete Product Handler
+    async function deleteProduct(id) {
+      if (!confirm("Remove this product from the store?")) return;
+      const res = await adminFetch(`${API_ENDPOINTS.products}?id=${encodeURIComponent(id)}`, { method: "DELETE" });
+      if (res.ok) loadDashboard();
+    }
+
+    document.getElementById("order-status-filter").addEventListener("change", renderOrders);
+    document.getElementById("order-search").addEventListener("input", renderOrders);
+    document.getElementById("export-orders-btn").addEventListener("click", exportOrdersCSV);
+    document.getElementById("vendor-status-filter").addEventListener("change", renderVendors);
+    document.getElementById("vendor-search").addEventListener("input", renderVendors);
+    document.getElementById("product-category-filter").addEventListener("change", renderProducts);
+    document.getElementById("product-search").addEventListener("input", renderProducts);
+    document.getElementById("refresh-btn").addEventListener("click", loadDashboard);
+    document.getElementById("close-receipt-btn").addEventListener("click", closeReceiptModal);
+    document.getElementById("print-receipt-btn").addEventListener("click", () => window.print());
+    document.getElementById("receipt-modal-backdrop").addEventListener("click", (e) => {
+      if (e.target.id === "receipt-modal-backdrop") closeReceiptModal();
+    });
+    document.getElementById("close-edit-btn").addEventListener("click", closeEditProductModal);
+    document.getElementById("edit-product-backdrop").addEventListener("click", (e) => {
+      if (e.target.id === "edit-product-backdrop") closeEditProductModal();
+    });
+
+    loadDashboard();
+  </script>
+</body>
+</html>

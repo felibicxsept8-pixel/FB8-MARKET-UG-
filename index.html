@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FB8 MARKET UG | Uganda's Trusted Online Marketplace</title>
+  <link rel="stylesheet" href="index.css" />
+  
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div id="announcement-bar">
+    <p>FREE KAMPALA DELIVERY on orders above UGX 150,000 • Pay via MTN MoMo, Airtel Money, or Cash on Delivery</p>
+  </div>
+
+  <!-- Main Header & Navigation -->
+  <header id="main-header">
+    <div id="brand">
+      <a href="index.html">
+        <strong>FB8 MARKET</strong> <span>UG</span>
+      </a>
+    </div>
+
+    <div id="search-box">
+      <label for="search-input">Search Marketplace:</label>
+      <input type="text" id="search-input" placeholder="Search phones, fashion, electronics, groceries..." />
+      <button type="button" id="search-btn">Search</button>
+    </div>
+
+    <nav id="main-nav">
+      <a href="#products-section">Shop</a>
+      <a href="#sell-with-us">Sell on FB8</a>
+      <button type="button" id="open-cart-btn">Cart (<span id="cart-count">0</span>)</button>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero-section">
+    <p>Kampala • Entebbe • Wakiso • Nationwide</p>
+    <h1>Shop Quality Products Across Uganda With Confidence</h1>
+    <p>Verified local merchants, fast same-day delivery in Kampala, and seamless mobile money checkout.</p>
+    <div>
+      <a href="#products-section">Browse Marketplace</a>
+      <a href="#sell-with-us">Become a Vendor</a>
+    </div>
+
+    <ul>
+      <li><strong>Same-Day Delivery:</strong> Express boda &amp; van delivery within Kampala &amp; Wakiso.</li>
+      <li><strong>100% Verified:</strong> Trusted Ugandan businesses &amp; inspected items.</li>
+      <li><strong>MoMo &amp; Airtel:</strong> Instant mobile money or pay cash upon delivery.</li>
+      <li><strong>7-Day Return:</strong> Easy buyer protection &amp; Kampala customer support.</li>
+    </ul>
+  </section>
+
+  <!-- Main Marketplace Section -->
+  <main id="products-section">
+    <h2>Explore Products</h2>
+
+    <!-- Category Filters -->
+    <div id="category-filters">
+      <button type="button" data-category="All">All Products</button>
+      <button type="button" data-category="Electronics">Electronics</button>
+      <button type="button" data-category="Fashion">Fashion</button>
+      <button type="button" data-category="Home & Living">Home &amp; Living</button>
+      <button type="button" data-category="Groceries">Groceries</button>
+      <button type="button" data-category="Beauty">Beauty</button>
+    </div>
+
+    <!-- Sort Options -->
+    <div id="sort-controls">
+      <label for="sort-select">Sort by:</label>
+      <select id="sort-select">
+        <option value="featured">Featured</option>
+        <option value="low-high">Price: Low to High</option>
+        <option value="high-low">Price: High to Low</option>
+      </select>
+    </div>
+
+    <!-- Product Grid Container -->
+    <div id="product-grid">
+      <article class="product-card">
+        <h3>Samsung Galaxy A15 (128GB)</h3>
+        <p>Category: Electronics | Seller: Kampala Mobile Hub</p>
+        <p>Price: UGX 620,000</p>
+        <button type="button">Add to Cart</button>
+      </article>
+
+      <article class="product-card">
+        <h3>Men's Classic Leather Loafers</h3>
+        <p>Category: Fashion | Seller: Nakawa Style Store</p>
+        <p>Price: UGX 95,000</p>
+        <button type="button">Add to Cart</button>
+      </article>
+
+      <article class="product-card">
+        <h3>Organic Bugisu Arabica Coffee (1kg)</h3>
+        <p>Category: Groceries | Seller: Mbale Highland Roasters</p>
+        <p>Price: UGX 42,000</p>
+        <button type="button">Add to Cart</button>
+      </article>
+
+      <article class="product-card">
+        <h3>Kitenge Ankara Maxi Dress</h3>
+        <p>Category: Fashion | Seller: Kisementi Couture</p>
+        <p>Price: UGX 85,000</p>
+        <button type="button">Add to Cart</button>
+      </article>
+    </div>
+  </main>
+
+  <!-- Seller Onboarding Section -->
+  <section id="sell-with-us">
+    <h2>Sell Your Products on FB8 MARKET UG</h2>
+    <p>Reach thousands of active shoppers in Kampala, Entebbe, Jinja, Mbarara, and Gulu.</p>
+
+    <form id="vendor-form">
+      <h3>Register as a Merchant</h3>
+      <div>
+        <label for="business-name">Business / Shop Name:</label>
+        <input type="text" id="business-name" name="business-name" required />
+      </div>
+      <div>
+        <label for="vendor-phone">Phone (WhatsApp / MoMo):</label>
+        <input type="tel" id="vendor-phone" name="vendor-phone" required />
+      </div>
+      <div>
+        <label for="vendor-category">Primary Category:</label>
+        <select id="vendor-category" name="vendor-category">
+          <option>Electronics &amp; Phones</option>
+          <option>Fashion &amp; Footwear</option>
+          <option>Home &amp; Kitchen</option>
+          <option>Groceries &amp; Fresh Produce</option>
+          <option>Health &amp; Beauty</option>
+        </select>
+      </div>
+      <div>
+        <label for="shop-location">Shop Location:</label>
+        <input type="text" id="shop-location" name="shop-location" required />
+      </div>
+      <button type="submit">Submit Seller Application</button>
+    </form>
+  </section>
+
+  <!-- Shopping Cart Section -->
+  <aside id="cart-drawer">
+    <h2>Your Shopping Cart</h2>
+    <div id="cart-items">
+      <p>Your cart is currently empty.</p>
+    </div>
+    <div id="cart-summary">
+      <p>Subtotal: <span id="cart-subtotal">UGX 0</span></p>
+      <p>Delivery: <span id="cart-delivery">UGX 0</span></p>
+      <p><strong>Total: <span id="cart-total">UGX 0</span></strong></p>
+      <button type="button" id="checkout-btn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Footer -->
+  <footer id="main-footer">
+    <div>
+      <h3>FB8 MARKET UG</h3>
+      <p>Uganda's modern online marketplace connecting verified local businesses with shoppers nationwide.</p>
+    </div>
+    <div>
+      <h4>Payment Methods</h4>
+      <ul>
+        <li>MTN Mobile Money (MoMo)</li>
+        <li>Airtel Money Uganda</li>
+        <li>Cash on Delivery</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Kampala Office</h4>
+      <p>Plot 14 Kampala Road, Central Division, Kampala, Uganda</p>
+      <p>Tel: +256 700 888 000 | Email: support@fb8market.ug</p>
+    </div>
+    <p>&copy; 2026 FB8 MARKET UG. All Rights Reserved.</p>
+  </footer>
+  <script src="index.js"></script>
+
+</body>
+</html>
